@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anime Pixel Legends</title></head>
+<body>
+<script>
+(async function () {
+  try {
+    let html = "";
+    for (let i = 0; i < 21; i++) {
+      const name = String(i).padStart(3, "0");
+      const response = await fetch("./parts/chunk-" + name + ".txt");
+      if (!response.ok) throw new Error("Falha ao carregar parte " + name);
+      html += await response.text();
+    }
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (error) {
+    document.body.textContent = "Não foi possível carregar o site. Tente atualizar a página.";
+    console.error(error);
+  }
+})();
+</script>
+</body>
+</html>
